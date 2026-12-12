@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student Management System</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 16px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}.btn{padding:5px 10px;border-radius:4px;text-decoration:none;color:#fff;border:none;cursor:pointer;font-size:14px}.add{background:#2e9e5b}.edit{background:#d9822b}.del{background:#d64545}.save{background:#2b7bd9}</style></head>
+<body>
+  <h1>Student Management System</h1>
+  <h2>Student Records</h2>
+  <a class="btn add" href="{% url 'add_student' %}">+ Add Student</a>
+  <br><br>
+  <table>
+    <tr><th>Name</th><th>Register No.</th><th>Department</th><th>Course</th><th>Email</th><th>Actions</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.register_number }}</td>
+      <td>{{ s.department }}</td>
+      <td>{{ s.course }}</td>
+      <td>{{ s.email }}</td>
+      <td>
+        <a class="btn edit" href="{% url 'update_student' s.id %}">Update</a>
+        <a class="btn del" href="{% url 'delete_student' s.id %}">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No students yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

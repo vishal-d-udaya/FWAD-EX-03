@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Student</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 16px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}.btn{padding:5px 10px;border-radius:4px;text-decoration:none;color:#fff;border:none;cursor:pointer;font-size:14px}.add{background:#2e9e5b}.edit{background:#d9822b}.del{background:#d64545}.save{background:#2b7bd9}</style></head>
+<body>
+  <h1>Add Student</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn save">Save</button>
+    <a href="{% url 'student_list' %}">Cancel</a>
+  </form>
+</body>
+</html>
