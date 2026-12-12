@@ -29,7 +29,8 @@ Step 10:Run the Django development server and perform all CRUD operations throug
 PROGRAM
 
 OUTPUT
-
+![alt text](image.png)
+![alt text](image-1.png)
 RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
